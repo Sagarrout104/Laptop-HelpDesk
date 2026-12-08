@@ -22,6 +22,7 @@
     <!-- Summernote CSS -->
     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.css" rel="stylesheet">
 
+
     <style>
         :root {
             --navy: #14243a;
@@ -387,40 +388,51 @@
 
     </main>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- jQuery -->
+    <!-- jQuery - Load first -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-    <!-- Summernote JS -->
-    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Select2 JS -->
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- Summernote JS -->
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-lite.min.js"></script>
+
     <script>
         $(document).ready(function() {
 
-            // Initialize Select2
-            $('#laptop_id, #issue_type').each(function() {
-
+            // Initialize all Select2 dropdowns with class select2
+            $('.select2').each(function() {
                 if (!$(this).hasClass('select2-hidden-accessible')) {
+                    $(this).select2({
+                        placeholder: $(this).data('placeholder') || 'Select an option',
+                        allowClear: true,
+                        width: '100%',
+                        minimumResultsForSearch: 0
+                    });
+                }
+            });
 
+            // Existing laptop and issue type dropdowns
+            $('#laptop_id, #issue_type').each(function() {
+                if (!$(this).hasClass('select2-hidden-accessible')) {
                     $(this).select2({
                         placeholder: 'Select an option',
                         allowClear: true,
                         width: '100%',
                         minimumResultsForSearch: 0
                     });
-
                 }
-
             });
 
             // Initialize Summernote
-            if ($('#issue_details').length) {
-
+            if ($('#issue_details').length && !$('#issue_details').next('.note-editor').length) {
                 $('#issue_details').summernote({
                     placeholder: 'Describe the laptop issue...',
                     height: 200,
@@ -431,14 +443,9 @@
                         ['view', ['fullscreen']]
                     ]
                 });
-
             }
 
         });
     </script>
 
     @stack('scripts')
-
-</body>
-
-</html>

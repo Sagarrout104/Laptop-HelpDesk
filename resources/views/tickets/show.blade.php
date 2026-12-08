@@ -90,7 +90,96 @@
 
             </div>
 
+
             <!-- Resolution Information -->
+            <div class="card p-4 mb-3">
+
+                <h5 class="mb-4">
+                    <i class="bi bi-calendar-check me-2 text-primary"></i>
+                    Resolution Information
+                </h5>
+
+                <div class="row g-4">
+
+                    <!-- Expected Resolve Date -->
+                    <div class="col-md-6">
+
+                        <label class="text-secondary small fw-semibold">
+                            Expected Resolve Date
+                        </label>
+
+                        <div class="fw-semibold mt-2">
+
+                            @if ($ticket->resolve_date)
+                                {{ $ticket->resolve_date->format('d M Y') }}
+                            @else
+                                <span class="text-muted">Not Set</span>
+                            @endif
+
+                        </div>
+
+                    </div>
+
+                    {{-- Actual Resolve Date --}}
+                    <div class="col-md-6">
+
+                        <label class="text-secondary small fw-semibold">
+                            Actual Resolve Date
+                        </label>
+
+                        <div class="fw-semibold mt-2">
+
+                            @php
+                                $actualDate = $ticket->actual_resolve_date ?? $ticket->resolution?->resolved_at;
+                            @endphp
+
+                            @if ($actualDate)
+                                {{ \Carbon\Carbon::parse($actualDate)->format('d M Y, h:i A') }}
+                            @else
+                                <span class="text-muted">Not Resolved</span>
+                            @endif
+
+                        </div>
+
+                    </div>
+
+                    <!-- Resolution Performance -->
+                    @if ($ticket->resolve_date && $ticket->actual_resolve_date)
+
+                        <div class="col-12">
+
+                            <hr>
+
+                            <label class="text-secondary small fw-semibold">
+                                Resolution Performance
+                            </label>
+
+                            <div class="mt-2">
+
+                                @if ($ticket->actual_resolve_date->toDateString() <= $ticket->resolve_date->toDateString())
+                                    <span class="badge text-bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Resolved On Time
+                                    </span>
+                                @else
+                                    <span class="badge text-bg-danger">
+                                        <i class="bi bi-exclamation-circle me-1"></i>
+                                        Resolved Late
+                                    </span>
+                                @endif
+
+                            </div>
+
+                        </div>
+
+                    @endif
+
+                </div>
+
+            </div>
+
+
+            <!-- Resolution Details -->
             @if ($ticket->resolution)
 
                 <div class="card p-4">
@@ -101,6 +190,7 @@
                     </h5>
 
                     <div class="mb-3">
+
                         <label class="text-secondary small fw-semibold">
                             Resolution Description
                         </label>
@@ -108,10 +198,12 @@
                         <div class="issue-text text-break mt-1">
                             {{ $ticket->resolution->resolution_details }}
                         </div>
+
                     </div>
 
                     @if ($ticket->resolution->resolution_remarks)
                         <div class="mb-3">
+
                             <label class="text-secondary small fw-semibold">
                                 Resolution Remarks
                             </label>
@@ -119,12 +211,14 @@
                             <div class="issue-text text-break mt-1">
                                 {{ $ticket->resolution->resolution_remarks }}
                             </div>
+
                         </div>
                     @endif
 
                     <hr>
 
                     <small class="text-secondary">
+
                         <i class="bi bi-person-check me-1"></i>
 
                         Resolved by:
@@ -136,6 +230,7 @@
 
                         Resolved on:
                         {{ $ticket->resolution->resolved_at?->format('d M Y, h:i A') ?? 'N/A' }}
+
                     </small>
 
                 </div>
@@ -162,6 +257,10 @@
                             <textarea name="resolution_details" class="form-control" rows="4" required minlength="5" maxlength="10000"
                                 placeholder="Describe how the issue was resolved...">{{ old('resolution_details') }}</textarea>
 
+                            @error('resolution_details')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+
                         </div>
 
                         <div class="mb-3">
@@ -172,6 +271,10 @@
 
                             <textarea name="resolution_remarks" class="form-control" rows="3" maxlength="5000"
                                 placeholder="Additional remarks (optional)">{{ old('resolution_remarks') }}</textarea>
+
+                            @error('resolution_remarks')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
 
                         </div>
 
@@ -188,6 +291,7 @@
 
             @endif
 
+
             <!-- Start Working -->
             @if (
                 !$ticket->resolution &&
@@ -198,14 +302,17 @@
                     @csrf
 
                     <button type="submit" class="btn btn-outline-primary">
+
                         <i class="bi bi-play-circle me-1"></i>
                         Start Working on Ticket
+
                     </button>
 
                 </form>
             @endif
 
         </div>
+
 
         <!-- Right Column -->
         <div class="col-lg-5">
@@ -258,6 +365,7 @@
     </div>
 
 @endsection
+
 
 @push('styles')
     <style>

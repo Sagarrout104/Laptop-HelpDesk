@@ -162,6 +162,11 @@ class TicketController extends Controller
                 'max:10000',
             ],
 
+            'resolve_date' => [
+                'nullable',
+                'date',
+                'after_or_equal:today',
+            ],
             'remarks' => [
                 'nullable',
                 'string',
@@ -180,7 +185,7 @@ class TicketController extends Controller
         $ticket = $service->create(
             $laptop,
             $data,
-            $userId = $request->user()->id
+            $request->user()->id
         );
 
         return redirect()

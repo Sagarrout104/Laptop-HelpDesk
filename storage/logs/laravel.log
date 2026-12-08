@@ -34,3 +34,7 @@ DELL/Dell Pro 14 (PC14250)","productserailno":"BR001J4","qty":1,"deliverycuminst
 DELL/Dell Pro 14 (PC14250)","productserailno":"4P001J4","qty":1,"deliverycuminstallationdate":"24.03.2026","nameofthesigningauthority":"Laxmikanta Sahu","designation":"GPDO","seal":"GPDO","customeracceptancedate":"16..04.2026"},"error":"Invalid Excel date: 16..04.2026"} 
 [2026-12-07 11:27:45] local.ERROR: OCAC Laptop Import Failed {"row":106,"data":{"slno":105,"distname":"GAJAPATI","laptopdeliverylocation":"RAYAGADA","deliverychallanno":"No. Laptop-CHA-OCAC-OSEC/2025-26-105","consignaddress":"The GPDO,Rayagada Block Office,Gajapati-761213","laptopmakemodel":"Dell 512 GB Storage Laptop – Notebook
 DELL/Dell Pro 14 (PC14250)","productserailno":"GM001J4","qty":1,"deliverycuminstallationdate":"24.03.2026","nameofthesigningauthority":"Bhagaban Nayak","designation":"GPDO","seal":"GPDO","customeracceptancedate":"16..04.2026"},"error":"Invalid Excel date: 16..04.2026"} 
+[2026-12-07 18:38:27] local.ERROR: Namespace declaration statement has to be the very first statement or after any declare call in the script {"userId":1,"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Namespace declaration statement has to be the very first statement or after any declare call in the script at D:/agac/LaptopHelpDesk/app/Services/TicketService.php:4)
+[stacktrace]
+#0 {main}
+"} 

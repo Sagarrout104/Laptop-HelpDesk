@@ -9,51 +9,92 @@ use Illuminate\Http\Request;
 
 class LaptopController extends Controller
 {
-   
-public function index(Request $request)
-{
-    $query = Laptop::with([
-        'block.district',
-        'activeAssignment.user'
-    ]);
+    public function index(Request $request)
+    {
+        $query = Laptop::with([
+            'block.district',
+            'activeAssignment.user'
+        ]);
 
-    // District filter
-    $query->when($request->filled('district_id'), function ($q) use ($request) {
-        $q->whereHas('block', function ($blockQuery) use ($request) {
-            $blockQuery->where('district_id', $request->district_id);
+        // District filter
+        $query->when($request->filled('district_id'), function ($q) use ($request) {
+            $q->whereHas('block', function ($blockQuery) use ($request) {
+                $blockQuery->where('district_id', $request->district_id);
+            });
         });
-    });
 
-    // Block filter
-    $query->when($request->filled('block_id'), function ($q) use ($request) {
-        $q->where('block_id', $request->block_id);
-    });
+        // Block filter
+        $query->when($request->filled('block_id'), function ($q) use ($request) {
+            $q->where('block_id', $request->block_id);
+        });
 
-    // Laptop code filter
-    $query->when($request->filled('laptop_code'), function ($q) use ($request) {
-        $q->where('laptop_code', 'LIKE', '%' . trim($request->laptop_code) . '%');
-    });
+        // Laptop code filter
+        $query->when($request->filled('laptop_code'), function ($q) use ($request) {
+            $q->where('laptop_code', 'LIKE', '%' . trim($request->laptop_code) . '%');
+        });
 
-    // Pagination
-    $laptops = $query
-        ->latest('id')
-        ->paginate(10)
-        ->withQueryString();
+        // Get ALL matching laptops for client-side DataTables
+        $laptops = $query->latest('id')->get();
 
-    // Filter dropdown data
-    $blocks = Block::with('district')
-        ->orderBy('name')
-        ->get();
+        // Filter dropdown data
+        $blocks = Block::with('district')
+            ->orderBy('name')
+            ->get();
 
-    $districts = \App\Models\District::orderBy('name')
-        ->get();
+        $districts = \App\Models\District::orderBy('name')
+            ->get();
 
-    return view('laptops.index', compact(
-        'laptops',
-        'blocks',
-        'districts'
-    ));
-}
+        return view('laptops.index', compact(
+            'laptops',
+            'blocks',
+            'districts'
+        ));
+    }
+
+    // public function index(Request $request)
+    // {
+    //     $query = Laptop::with([
+    //         'block.district',
+    //         'activeAssignment.user'
+    //     ]);
+
+    //     // District filter
+    //     $query->when($request->filled('district_id'), function ($q) use ($request) {
+    //         $q->whereHas('block', function ($blockQuery) use ($request) {
+    //             $blockQuery->where('district_id', $request->district_id);
+    //         });
+    //     });
+
+    //     // Block filter
+    //     $query->when($request->filled('block_id'), function ($q) use ($request) {
+    //         $q->where('block_id', $request->block_id);
+    //     });
+
+    //     // Laptop code filter
+    //     $query->when($request->filled('laptop_code'), function ($q) use ($request) {
+    //         $q->where('laptop_code', 'LIKE', '%' . trim($request->laptop_code) . '%');
+    //     });
+
+    //     // Pagination
+    //     $laptops = $query
+    //         ->latest('id')
+    //         ->paginate(10)
+    //         ->withQueryString();
+
+    //     // Filter dropdown data
+    //     $blocks = Block::with('district')
+    //         ->orderBy('name')
+    //         ->get();
+
+    //     $districts = \App\Models\District::orderBy('name')
+    //         ->get();
+
+    //     return view('laptops.index', compact(
+    //         'laptops',
+    //         'blocks',
+    //         'districts'
+    //     ));
+    // }
 
     public function show(Laptop $laptop)
     {

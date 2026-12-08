@@ -213,6 +213,21 @@
                             </select>
                         </div>
 
+
+                        <!-- Expected Resolve Date -->
+                        <div class="col-md-6">
+                            <label for="resolve_date" class="form-label">
+                                Expected Resolve Date
+                            </label>
+
+                            <input type="date" name="resolve_date" id="resolve_date" class="form-control"
+                                value="{{ old('resolve_date') }}" min="{{ now()->toDateString() }}">
+
+                            @error('resolve_date')
+                                <small class="text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+
                         <!-- Issue Details -->
                         <div class="col-12">
                             <label class="form-label">
@@ -222,10 +237,8 @@
                             <textarea name="issue_details" id="issue_details" class="form-control" rows="5"
                                 placeholder="Describe the problem, when it started and any error message...">{{ old('issue_details') }}</textarea>
 
-                            <small class="text-secondary">
-                                Use the formatting tools to describe the issue. The database will store plain text.
-                            </small>
                         </div>
+
 
                         <!-- Submit -->
                         <div class="col-12">

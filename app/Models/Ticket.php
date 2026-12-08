@@ -6,7 +6,25 @@ use Illuminate\Database\Eloquent\Model;
 
 class Ticket extends Model
 {
-    protected $fillable = ['ticket_number', 'laptop_id', 'raised_by', 'issue_type', 'issue_details', 'remarks', 'status'];
+    protected $fillable = [
+        'ticket_number',
+        'laptop_id',
+        'raised_by',
+        'issue_type',
+        'issue_details',
+        'remarks',
+        'status',
+        'resolve_date',
+        'actual_resolve_date',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'resolve_date' => 'date',
+            'actual_resolve_date' => 'datetime',
+        ];
+    }
     public function laptop()
     {
         return $this->belongsTo(Laptop::class);

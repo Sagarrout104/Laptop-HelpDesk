@@ -18,7 +18,6 @@ class TicketService
         array $data,
         int $userId
     ): Ticket {
-
         return DB::transaction(function () use ($laptop, $data, $userId) {
 
             // Generate a unique ticket number.
@@ -40,6 +39,8 @@ class TicketService
                 'raised_by' => $userId,
                 'issue_type' => $data['issue_type'],
                 'issue_details' => $data['issue_details'],
+                'resolve_date' => $data['resolve_date'] ?? null,
+                'actual_resolve_date' => null,
                 'remarks' => $data['remarks'] ?? null,
                 'status' => 'open',
             ]);
@@ -58,7 +59,6 @@ class TicketService
         });
     }
 
-
     /**
      * Change ticket status and record history.
      */
@@ -76,7 +76,9 @@ class TicketService
             $remarks
         ) {
 
-            $ticket->refresh();
+            $ticket = Ticket::whereKey($ticket->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
             $oldStatus = $ticket->status;
 
@@ -84,8 +86,17 @@ class TicketService
                 abort(422, 'Resolved tickets cannot be changed.');
             }
 
+            $allowedStatuses = ['open', 'in_progress', 'resolved'];
+
+            if (!in_array($status, $allowedStatuses, true)) {
+                abort(422, 'Invalid ticket status.');
+            }
+
+            $resolvedAt = $status === 'resolved' ? now() : null;
+
             $ticket->update([
                 'status' => $status,
+                'actual_resolve_date' => $resolvedAt,
             ]);
 
             TicketStatusHistory::create([
@@ -94,7 +105,7 @@ class TicketService
                 'new_status' => $status,
                 'changed_by' => $userId,
                 'remarks' => $remarks,
-                'changed_at' => now(),
+                'changed_at' => $resolvedAt ?? now(),
             ]);
         });
     }
